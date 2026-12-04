@@ -180,6 +180,20 @@ def build() -> None:
     if SITE.get("custom_domain"):
         (DIST / "CNAME").write_text(SITE["custom_domain"] + "\n", encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
+
+    # 예전 사이트(대문자) 주소로 들어오면 새 주소로 보내기 — 구글 Soft 404 방지
+    for old, new in {"ABOUT": "about", "WORKS": "works", "CONTACT": "contact",
+                     "About": "about", "Works": "works", "Contact": "contact"}.items():
+        url = SITE["base_url"].rstrip("/") + "/" + new
+        (DIST / f"{old}.html").write_text(
+            f'<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+            f'<title>SHIFTERS</title><link rel="canonical" href="{url}">'
+            f'<meta name="robots" content="noindex,follow">'
+            f'<meta http-equiv="refresh" content="0; url={url}">'
+            f'<script>location.replace("{url}")</script></head>'
+            f'<body><a href="{url}">{url}</a></body></html>\n',
+            encoding="utf-8",
+        )
     print(f"built {len(works)} works -> {DIST}")
 
 
