@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>와이잭 펠리즈박 프로젝트</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="Yeti" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 쉬프터즈 인터뷰 질문지와 같은 차분한 문서 톤
+   IDEA: 현장에서 넘겨 보는 한 장짜리 콜시트
+   PICTURE: 갤러리 현장 사진과 연출 시안
+   COLOUR/TYPE: 흰 바탕, 먹색 글자, 회색 섹션 띠, 검정 KEY 배지 · Pretendard
+   LAYOUT: 상단 메타 표 → 촬영 순서 → 4개 블록(사진·컷 리스트) → 링크 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151515);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#8a8a8a,#9a9a9a);--line:light-dark(#e3e3e3,#333);--band:light-dark(#f2f2f2,#222);--chip:light-dark(#111,#f2f2f2);--chipt:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(28px,6vw,72px) max(5vw,18px) 80px}
+a{color:inherit;text-underline-offset:3px}
+.key,.add{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:5px 7px;border-radius:4px;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.key{background:var(--chip);color:var(--chipt)}.yj{background:#fff176;color:#1a1a1a;font-weight:700}.add{background:#ccf59a;color:#1a1a1a;font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:40px;line-height:.98;letter-spacing:-.02em}
+.ttl{text-align:right}.ttl small{display:block;font-size:14px;letter-spacing:.28em;color:var(--mute);margin-bottom:10px}
+.ttl h1{margin:0;font-size:36px;font-weight:700;line-height:1.1}
+.meta{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 20px;margin:36px 0 8px;font-size:16px}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.meta b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:4px}
+.legend p{margin:0;display:flex;align-items:center;gap:10px;font-size:15px}
+.legend .key,.legend .add{margin-left:0}
+@media(max-width:600px){.top{flex-direction:column}.ttl{text-align:left}.meta{grid-template-columns:1fr;gap:2px}.meta dd{margin-bottom:12px}}
+</style>
+<header class="top">
+  <div class="logo">Shift<br>+ ers</div>
+  <div class="ttl"><small>FELIZ PARK SHOOT GUIDE</small><h1>촬영 가이드</h1></div>
+</header>
+<dl class="meta">
+  <dt>Date</dt><dd><b>2026년 12월 12일 (토)</b></dd>
+  <dt>Time</dt><dd><b>세팅 14:00 – 15:00 · 촬영 15:00 – 17:00</b></dd>
+  <dt>Location</dt><dd><b>케이리즈갤러리 (K-LIZ GALLERY)</b> &nbsp;서울시 강남구 청담동 19-38 · <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%B2%AD%EB%8B%B4%EB%8F%99%2019-38">네이버 지도 열기</a></dd>
+  <dt>Project</dt><dd>YJACK × Feliz Park 티코스터 콜라보 릴스</dd>
+  <dt>Main</dt><dd>갤러리 중앙 테이블 (갤러리 전체 활용)</dd>
+  <dt>Note</dt><dd>와이잭 제안 연출 컷 필수 촬영, 그 외 장면은 추가로 촬영해 편집에서 다듬을 예정</dd>
+</dl>
+
+<style>
+.band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 20px;margin:0;font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.band span{font-weight:500;color:var(--mute);font-size:15px}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{display:grid;grid-template-columns:64px 140px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.flow .n{color:var(--mute);font-size:15px;padding-left:20px}.flow .t{font-size:15px;color:var(--mute);white-space:nowrap}
+.flow a{text-decoration:none;font-weight:600}.flow small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}.flow a:hover{text-decoration:underline}
+@media(max-width:600px){.flow li{grid-template-columns:44px minmax(0,1fr)}.flow .t{grid-column:2}.flow .n{padding-left:4px}}
+</style>
+<section class="order">
+<div class="band">01 · 촬영 순서 <span>14:00 – 17:00</span></div>
+<ol class="flow">
+  <li><span class="n">02</span><span class="t">14:00 – 15:00</span><a href="#setting">세팅 <small>60분</small></a></li>
+  <li><span class="n">03</span><span class="t">15:00 – 15:30</span><a href="#space">갤러리 빈 공간 스케치 <small>30분</small></a></li>
+  <li><span class="n">04</span><span class="t">15:30 – 16:20</span><a href="#interview">김현정 대표님 인터뷰 <small>50분</small></a></li>
+  <li><span class="n">05</span><span class="t">16:20 – 17:00</span><a href="#artist">작가님 작업 스케치 <small>40분</small></a></li>
+</ol>
+</section>
+
+<style>
+.sec,.order{scroll-margin-top:20px;margin-top:140px}
+.sec+.sec{margin-top:140px}
+.lead{margin:22px 0 0;font-size:17px}
+.shots{list-style:none;margin:10px 0 0;padding:0}
+.shots li{display:grid;grid-template-columns:64px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--line)}
+.shots .n{color:var(--mute);font-size:15px;padding-left:20px;padding-top:2px}
+.shots .s{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.ph{display:grid;gap:10px;margin:22px 0 0}
+.ph figure{margin:0}.ph img{display:block;width:100%;height:auto;object-fit:cover;border-radius:2px;background:var(--band)}
+.ph figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g3 img{aspect-ratio:4/3}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g4 img{aspect-ratio:4/3}
+.tall{grid-template-columns:repeat(3,minmax(0,1fr))}.tall img{aspect-ratio:9/16}
+.wide img{aspect-ratio:auto}
+@media(max-width:600px){.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.shots li{grid-template-columns:44px minmax(0,1fr)}.shots .n{padding-left:4px}}
+.sub{font-size:16px;font-weight:600;margin:40px 0 0;padding:18px 20px;border:1px solid var(--line)}
+</style>
+
+<section class="sec" id="setting">
+<div class="band">02 · 세팅 <span>14:00 – 15:00 · 60분</span></div>
+<p class="lead">장비·조명 반입, 펠리즈 박 개인전 같은 공간으로 전환, 메인은 갤러리 중앙 테이블</p>
+<ul class="shots">
+  <li><span class="n">01</span><div>중앙 테이블 세팅<span class="s">작가님이 그림을 그리는 메인 테이블. 대표님이 옆에서 대화할 수 있게 자리 확보</span></div></li>
+  <li><span class="n">02</span><div>1m 대형 작품 설치<span class="s">테이블 뒤에 설치. 어느 각도에서도 그림이 걸리도록 나머지 벽면에도 작품 배치</span></div></li>
+  <li><span class="n">03</span><div>모니터 · 인포대 액자<span class="s">티코스터 제작 영상 모니터 상영, 인포대 위 티코스터 이미지 액자</span></div></li>
+  <li><span class="n">04</span><div>입구 로고 시트지<span class="s">좌측 문에 YJACK × Feliz Park 시트지 부착 (시공 일정 확인)</span></div></li>
+  <li><span class="n">05</span><div>이동식 벽 + 행거 · 전시대<span class="s">와이잭 티셔츠를 행거에 걸고, 전시대에 티코스터와 와이잭 제품 진열 · 화이트 전시대 340×390×1000 2개, 340×390×700 2개</span></div></li>
+  <li><span class="n">06</span><div>조명 체크<span class="s">트랙 조명을 돌려 작품과 제품에 스팟. 바닥 반사 확인</span></div></li>
+</ul>
+<p class="sub">행거 · 전시대 연출 시안</p>
+<div class="ph tall">
+  <figure><img src="img/hanger-a.jpg" alt="원목 사다리 행거에 티셔츠 두 장, 옆에 화이트 전시대" loading="lazy"><figcaption>A · 사다리 행거</figcaption></figure>
+  <figure><img src="img/hanger-b.jpg" alt="나뭇가지 행거에 티셔츠 두 장, 옆에 화이트 전시대" loading="lazy"><figcaption>B · 나뭇가지 행거</figcaption></figure>
+  <figure><img src="img/hanger-c.jpg" alt="나뭇가지 행거에 티셔츠와 행잉 보드, 전시대 위 YJACK 로고" loading="lazy"><figcaption>C · 나뭇가지 행거 + 행잉 보드 + 로고</figcaption></figure>
+</div>
+<p class="note" style="margin-top:14px">연출 방향 확인용 AI 시안이며, 실제 설치·의류 구성은 현장에서 달라질 수 있습니다.</p>
+</section>
+
+<section class="sec" id="space">
+<div class="band">03 · 갤러리 빈 공간 스케치 <span>15:00 – 15:30 · 30분</span></div>
+<p class="lead">세팅 후 사람 없는 갤러리 스케치 촬영, 오프닝·장면 전환용 소스 확보</p>
+<ul class="shots">
+  <li><span class="n">01</span><div>입구 타이틀 컷<span class="key yj">YJACK 제안</span><span class="s">문이 열리기 전, 유리문의 YJACK × Feliz Park 타이틀을 먼저 잡기</span></div></li>
+  <li><span class="n">02</span><div>문이 열리며 안으로 들어가는 컷<span class="key yj">YJACK 제안</span><span class="s">문 열림 → 중앙 테이블로 이어지는 무빙. 05 작가님 컷과 편집에서 연결</span></div></li>
+  <li><span class="n">03</span><div>전시된 작품 스케치<span class="add">추가</span><span class="s">벽면·파티션에 걸린 작품 와이드, 조명 받은 작품 디테일</span></div></li>
+  <li><span class="n">04</span><div>세팅 디테일 인서트<span class="add">추가</span><span class="s">행거의 티셔츠, 전시대 위 티코스터·제품, 모니터 영상, 인포대 액자</span></div></li>
+</ul>
+<p class="sub">현장 답사 사진</p>
+<div class="ph wide"><figure><img src="img/pano.jpg" alt="갤러리 내부 파노라마" loading="lazy"><figcaption>갤러리 전경</figcaption></figure></div>
+<div class="ph g4">
+  <figure><img src="img/space-main.jpg" alt="중앙 플랫폼과 조명" loading="lazy"><figcaption>중앙 플랫폼</figcaption></figure>
+  <figure><img src="img/partition.jpg" alt="이동식 화이트 파티션" loading="lazy"><figcaption>이동식 파티션</figcaption></figure>
+  <figure><img src="img/window.jpg" alt="창가 쪽 벽과 파티션" loading="lazy"><figcaption>창가 쪽</figcaption></figure>
+  <figure><img src="img/door-wall.jpg" alt="안쪽 문과 파티션" loading="lazy"><figcaption>안쪽 벽</figcaption></figure>
+  <figure><img src="img/long-wall.jpg" alt="긴 벽면과 트랙 조명" loading="lazy"><figcaption>긴 벽면</figcaption></figure>
+  <figure><img src="img/desk.jpg" alt="인포 데스크" loading="lazy"><figcaption>인포 데스크</figcaption></figure>
+  <figure><img src="img/entrance.jpg" alt="K-LIZ GALLERY 로고가 붙은 유리 입구" loading="lazy" style="object-position:50% 30%"><figcaption>입구 유리문</figcaption></figure>
+</div>
+</section>
+
+<style>
+.prof{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 20px;margin:22px 0 0;font-size:16px}
+.prof dt{color:var(--mute)}.prof dd{margin:0}
+.qs li{grid-template-columns:64px minmax(0,1fr)}
+.qbox{background:var(--band);padding:8px clamp(16px,3vw,32px) 28px;margin-top:28px;border-radius:4px}
+.qbox-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 6px;font-size:16px;font-weight:700}
+.qbox-h span{font-weight:500;font-size:14px;color:var(--mute)}
+.qh{font-size:15px;font-weight:700;padding:22px 0 10px;border-bottom:1px solid var(--ink);margin-top:10px}
+.qbox .shots li{border-color:light-dark(#dcdcdc,#383838)}.qbox .shots .n{padding-left:4px}
+@media(max-width:600px){.prof{grid-template-columns:1fr;gap:2px}.prof dd{margin-bottom:10px}}
+</style>
+<section class="sec" id="interview">
+<div class="band">04 · 김현정 대표님 인터뷰 <span>15:30 – 16:20 · 50분</span></div>
+<dl class="prof">
+  <dt>Interviewee</dt><dd>케이리즈갤러리 김현정 대표님</dd>
+  <dt>최근 소식</dt><dd>12월 8일 제4회 한국ESG대상에서 글로벌문화예술 대상 수상. · <a href="https://www.gukjenews.com/news/articleView.html?idxno=3777195">국제뉴스 기사</a></dd>
+  <dt>진행</dt><dd>테이블에서 작가님 옆 대화로 자연스럽게 시작, 인터뷰 연결 <span class="key yj">YJACK 제안</span></dd>
+</dl>
+<div class="qbox">
+<div class="qbox-h">인터뷰 질문지 <span>총 15문항 · KEY 문항은 릴스 핵심 멘트</span></div>
+<div class="qh">케이리즈갤러리와 김현정 대표님</div>
+<ul class="shots qs">
+  <li><span class="n">01</span><div>대표님, 성함과 함께 갤러리에서 어떤 일을 하고 계신지 짧게 소개해 주세요.</div></li>
+  <li><span class="n">02</span><div>어떤 계기로 갤러리를 시작하게 되셨나요? 처음 오시는 분께 소개한다면, 어떤 작품과 작가를 만날 수 있는 곳이라고 말씀해 주시겠어요?</div></li>
+  <li><span class="n">03</span><div>작가들과 함께 일하실 때 가장 중요하게 생각하시는 건 무엇인가요?</div></li>
+</ul>
+<div class="qh">펠리즈 박 작가와 작품</div>
+<ul class="shots qs">
+  <li><span class="n">04</span><div>펠리즈 박 작가의 그림을 처음 봤을 때, 무엇이 가장 먼저 눈에 들어왔나요?</div></li>
+  <li><span class="n">05</span><div>작가님은 창밖 풍경, 게임 속 색감, 여행 영상에서 영감을 얻는다고 들었어요. 곁에서 보시기에, 작가님의 그림은 어떤 순간에 시작되나요?</div></li>
+  <li><span class="n">06</span><div>'나의 방'에서 《EXPANSION》의 숲까지, 작가님의 그림은 어떻게 넓어져 왔나요?<span class="key">KEY</span></div></li>
+  <li><span class="n">07</span><div>물감을 두텁게 쌓은 질감, 여러 시점을 한 화면에 담는 구도. 작가님만의 이 특징을 작품 앞에서 직접 짚어주시겠어요?<span class="s">작품 클로즈업 컷</span></div></li>
+</ul>
+<div class="qh">와이잭과 이번 콜라보</div>
+<ul class="shots qs">
+  <li><span class="n">08</span><div>펠리즈 박 작가와 와이잭, 이 둘을 잇게 된 계기는 무엇이었나요?<span class="key">KEY</span></div></li>
+  <li><span class="n">09</span><div>대표님이 보신 와이잭은 어떤 브랜드인가요? 한 문장으로 표현해 주신다면요?<span class="s">와이잭 제품 컷</span></div></li>
+  <li><span class="n">10</span><div>와이잭 제품을 직접 입어보거나 만져보셨을 때, 소재는 어떻게 느껴지셨나요? 그리고 어떤 분들께 추천하고 싶으신가요?<span class="s">제품을 손에 들고 답변 · 원단 클로즈업 · 착용 또는 진열 컷</span></div></li>
+  <li><span class="n">11</span><div>이번 티코스터에서 꼭 봐주셨으면 하는 디테일 하나를 짚어주시겠어요?<span class="s">티코스터 클로즈업 컷</span></div></li>
+  <li><span class="n">12</span><div>완성된 티코스터를 처음 본 작가님의 반응은 어땠나요?</div></li>
+  <li><span class="n">13</span><div>갤러리 입장에서 보면, 캔버스 위 작품이 일상의 물건이 된다는 건 어떤 의미인가요?<span class="key">KEY</span></div></li>
+  <li><span class="n">14</span><div>이 티코스터가 놓인 테이블에서 어떤 순간이 생기면 좋겠다고 생각하시나요?</div></li>
+</ul>
+<div class="qh">클로징</div>
+<ul class="shots qs">
+  <li><span class="n">15</span><div>영상을 보실 분들께 한마디 부탁드립니다.</div></li>
+</ul>
+</div>
+<p class="sub">인터뷰 외 추가 컷</p>
+<ul class="shots">
+  <li><span class="n">01</span><div>대표님과 작가님이 함께 작품을 바라보는 투샷<span class="add">추가</span></div></li>
+  <li><span class="n">02</span><div>답변 중 손짓, 표정 클로즈업 · 리액션 컷<span class="add">추가</span></div></li>
+  <li><span class="n">03</span><div>작품 · 제품 · 티코스터가 한 프레임에 들어오는 와이드<span class="key yj">YJACK 제안</span></div></li>
+</ul>
+</section>
+
+<style>
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px;border:1px solid var(--line);margin-top:22px;text-decoration:none}
+.link:hover{border-color:var(--ink)}.link b{display:block;font-weight:600}.link span{font-size:14px;color:var(--mute)}
+.link i{font-style:normal;font-size:14px;font-weight:600;white-space:nowrap}
+</style>
+<section class="sec" id="artist">
+<div class="band">05 · 작가님 작업 스케치 <span>16:20 – 17:00 · 40분</span></div>
+<p class="lead">중앙 테이블에서 그림 그리는 작가님 담기, 갤러리·보호자와 맞춘 촬영 범위 안에서 진행</p>
+<a class="link" href="https://www.youtube.com/watch?v=rAcNa8j1QnE"><div><b>펠리즈 박 작가 참고 영상</b><span>YouTube · 작업 모습과 분위기 참고</span></div><i>영상 보기 ↗</i></a>
+<ul class="shots">
+  <li><span class="n">01</span><div>테이블에서 그림 그리는 장면<span class="key yj">YJACK 제안</span><span class="s">뒤로 1m 대형 작품이 걸리도록. 03의 문 열림 컷과 이어지는 첫 컷</span></div></li>
+  <li><span class="n">02</span><div>드립커피 장면<span class="key yj">YJACK 제안</span><span class="s">커피를 내리는 손끝, 잔 아래 티코스터가 자연스럽게 노출</span></div></li>
+  <li><span class="n">03</span><div>붓 끝 · 물감을 두텁게 쌓는 질감 매크로<span class="add">추가</span></div></li>
+  <li><span class="n">04</span><div>작가님 얼굴 · 표정<span class="add">추가</span><span class="s">그림에 집중하는 옆모습, 완성 후 표정</span></div></li>
+  <li><span class="n">05</span><div>팔레트 · 색을 고르는 손<span class="add">추가</span></div></li>
+  <li><span class="n">06</span><div>어깨 너머 POV · 그림이 채워지는 과정<span class="add">추가</span></div></li>
+  <li><span class="n">07</span><div>완성된 그림 옆 티코스터 · 와이잭 제품<span class="add">추가</span></div></li>
+</ul>
+</section>
+
+<style>
+.foot{margin-top:140px}
+.foot ul{margin:10px 0 0;padding-left:20px;font-size:16px}.foot li{margin:6px 0}
+</style>
+<footer class="foot">
+  <p class="sub" style="margin-top:0">체크리스트</p>
+  <ul>
+    <li>로고 시트지 시공 후 공유</li>
+    <li>티코스터 제작 영상 내부 확인 후 공유 (모니터 상영용)</li>
+    <li>티셔츠 · 작품 · 전시대 배치 최종 확정 후 공유</li>
+    <li>촬영 장비 · 조명 반입 14:00</li>
+  </ul>
+  <p class="note" style="margin-top:28px">세부 연출은 현장 상황에 따라 조정될 수 있습니다. · Shift+ers</p>
+</footer>
+
+</div>
+</body>
+</html>
