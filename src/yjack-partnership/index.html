@@ -62,10 +62,10 @@ footer{margin-top:140px}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th em{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-style:normal;font-size:13px;line-height:1;padding:7px 9px}
 .vt{display:block;font-size:15px;margin-top:8px}.v:hover .vt{text-decoration:underline;text-underline-offset:3px}
-dialog{border:0;padding:0;background:#fff;width:min(440px,94vw);height:min(900px,92dvh);max-height:none;overflow:hidden}
+dialog{border:0;padding:0;background:#fff;max-width:none;max-height:none;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog button{font:500 15px/1 inherit;font-family:inherit;background:none;border:0;padding:16px;align-self:flex-end;cursor:pointer;color:inherit}
-dialog div{flex:1}dialog iframe{width:100%;height:100%;border:0;display:block}
+dialog div{overflow:hidden}dialog iframe{width:450px;height:880px;border:0;display:block;transform-origin:0 0}
 @media(max-width:760px){
  .top{flex-direction:column}.ttl{text-align:left}.ttl h1{font-size:30px}
  .meta{grid-template-columns:80px minmax(0,1fr)}.hero span{font-size:14px}
@@ -137,7 +137,7 @@ dialog div{flex:1}dialog iframe{width:100%;height:100%;border:0;display:block}
 <script>
 (function(){var d=document.getElementById("player");if(!d||!d.showModal)return;var box=d.querySelector("div");
 document.querySelectorAll("a.v").forEach(function(a){a.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();
-var f=document.createElement("iframe");f.src="https://assets.pinterest.com/ext/embed.html?id="+a.dataset.pin;f.title=a.querySelector(".vt").textContent;f.allow="autoplay; fullscreen";f.allowFullscreen=true;box.replaceChildren(f);d.showModal();});});
+var f=document.createElement("iframe");f.src="https://assets.pinterest.com/ext/embed.html?id="+a.dataset.pin;f.title=a.querySelector(".vt").textContent;f.allow="autoplay; fullscreen";f.allowFullscreen=true;var k=Math.min(1,innerWidth*.94/450,(innerHeight-80)/880);f.style.transform="scale("+k+")";box.style.width=450*k+"px";box.style.height=880*k+"px";box.replaceChildren(f);d.showModal();});});
 d.addEventListener("click",function(e){if(e.target===d||e.target.tagName==="BUTTON")d.close();});
 d.addEventListener("close",function(){box.replaceChildren();});})();
 </script>
