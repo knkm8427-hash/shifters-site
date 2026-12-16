@@ -65,7 +65,7 @@ footer{margin-top:140px}
 dialog{border:0;padding:0;background:#fff;max-width:none;max-height:none;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog button{font:500 15px/1 inherit;font-family:inherit;background:none;border:0;padding:16px;align-self:flex-end;cursor:pointer;color:inherit}
-dialog div{overflow:hidden}dialog iframe{width:450px;height:880px;border:0;display:block;transform-origin:0 0}
+dialog div{overflow:hidden}dialog iframe{width:450px;height:930px;border:0;display:block;transform-origin:0 0}
 @media(max-width:760px){
  .top{flex-direction:column}.ttl{text-align:left}.ttl h1{font-size:30px}
  .meta{grid-template-columns:80px minmax(0,1fr)}.hero span{font-size:14px}
@@ -137,7 +137,7 @@ dialog div{overflow:hidden}dialog iframe{width:450px;height:880px;border:0;displ
 <script>
 (function(){var d=document.getElementById("player");if(!d||!d.showModal)return;var box=d.querySelector("div");
 document.querySelectorAll("a.v").forEach(function(a){a.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();
-var f=document.createElement("iframe");f.src="https://assets.pinterest.com/ext/embed.html?id="+a.dataset.pin;f.title=a.querySelector(".vt").textContent;f.allow="autoplay; fullscreen";f.allowFullscreen=true;var k=Math.min(1,innerWidth*.94/450,(innerHeight-80)/880);f.style.transform="scale("+k+")";box.style.width=450*k+"px";box.style.height=880*k+"px";box.replaceChildren(f);d.showModal();});});
+var f=document.createElement("iframe");f.src="https://assets.pinterest.com/ext/embed.html?id="+a.dataset.pin;f.title=a.querySelector(".vt").textContent;f.allow="autoplay; fullscreen";f.allowFullscreen=true;var k=Math.min(1,innerWidth*.94/450,(innerHeight-80)/930);f.style.transform="scale("+k+")";box.style.width=450*k+"px";box.style.height=930*k+"px";box.replaceChildren(f);d.showModal();});});
 d.addEventListener("click",function(e){if(e.target===d||e.target.tagName==="BUTTON")d.close();});
 d.addEventListener("close",function(){box.replaceChildren();});})();
 </script>
