@@ -22,6 +22,12 @@ a{color:inherit}a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .ttl p{margin:6px 0 0;color:var(--mute);font-size:16px}
 .meta{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 20px;margin:64px 0 0;font-size:16px}
 .meta dt{color:var(--mute)}.meta dd{margin:0;font-weight:500}
+.pair{width:100%;border-collapse:collapse;margin-top:clamp(56px,8vw,90px);text-align:left;table-layout:fixed}
+.pair th:first-child{width:24%}.pair th:nth-child(2){width:20%}
+.pair thead th{background:var(--band);padding:14px 20px;font-size:16px;font-weight:700}
+.pair tbody th,.pair tbody td{padding:22px 20px 0;vertical-align:baseline}
+.pair tbody th{font-size:clamp(28px,4vw,44px);font-weight:300;line-height:1.2}.pair tbody th a{text-decoration:none}
+.pair tbody td:nth-child(2){font-size:clamp(18px,2.2vw,24px);font-weight:600}
 .hero{margin-top:clamp(72px,11vw,130px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
 .hero a{text-decoration:none;display:block}
 .hero img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--band)}
@@ -69,7 +75,7 @@ dialog button{font:500 15px/1 inherit;font-family:inherit;background:none;border
 dialog div{overflow:hidden}dialog iframe{width:450px;height:930px;border:0;display:block;transform-origin:0 0}
 @media(max-width:760px){
  .top{flex-direction:column}.ttl{text-align:left}.ttl h1{font-size:30px}
- .meta{grid-template-columns:80px minmax(0,1fr)}.hero span{font-size:14px}
+ .meta{grid-template-columns:80px minmax(0,1fr)}.hero span{font-size:14px}.pair thead th{padding:12px 10px;font-size:15px}.pair tbody th,.pair tbody td{padding:20px 10px 0}.pair tbody td:last-child{font-size:15px}
  .intro{grid-template-columns:1fr;margin:36px 0 40px}h2{font-size:24px}
  .line .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.line .board a{aspect-ratio:3/4}
  .grain .board{grid-template-columns:repeat(2,minmax(0,1fr))}.grain .board a:nth-child(8){grid-column:span 2;aspect-ratio:2/1}
@@ -90,10 +96,19 @@ dialog div{overflow:hidden}dialog iframe{width:450px;height:930px;border:0;displ
   <dt>Project</dt><dd>YJACK × Shift+ers SNS 파트너십</dd>
   <dt>Keyword</dt><dd>선, 결, 여백</dd>
 </dl>
+<table class="pair">
+  <caption class="sr">비주얼 키워드와 콘텐츠 키워드</caption>
+  <thead><tr><th scope="col">비주얼</th><th scope="col">콘텐츠</th><th scope="col">할 이야기</th></tr></thead>
+  <tbody>
+  <tr><th scope="row"><a href="#line">선</a></th><td>핏</td><td>넥라인, 실루엣, 나에게 맞는 한 벌</td></tr>
+  <tr><th scope="row"><a href="#grain">결</a></th><td>소재</td><td>캐시미어와 코튼의 차이, 만드는 과정, 관리법</td></tr>
+  <tr><th scope="row"><a href="#space">여백</a></th><td>삶</td><td>나다운 모습, 오래 입은 사람, 옷장에 남은 옷</td></tr>
+  </tbody>
+</table>
 <nav class="hero" aria-label="키워드">
-  <a href="#line"><img src="https://i.pinimg.com/564x/e6/dd/d4/e6ddd4e4b715588d91ec486de82c5337.jpg" alt="" referrerpolicy="no-referrer"><b>선</b><span>실루엣</span></a>
+  <a href="#line"><img src="https://i.pinimg.com/564x/e6/dd/d4/e6ddd4e4b715588d91ec486de82c5337.jpg" alt="" referrerpolicy="no-referrer"><b>선</b><span>핏</span></a>
   <a href="#grain"><img src="https://i.pinimg.com/564x/63/05/03/630503e6acbdfff5534ba0b243b6bd9d.jpg" alt="" referrerpolicy="no-referrer"><b>결</b><span>소재</span></a>
-  <a href="#space"><img src="https://i.pinimg.com/564x/49/6e/ad/496ead02f97c4639d8ed79a610166cdc.jpg" alt="" referrerpolicy="no-referrer"><b>여백</b><span>오래 남는 장면</span></a>
+  <a href="#space"><img src="https://i.pinimg.com/564x/49/6e/ad/496ead02f97c4639d8ed79a610166cdc.jpg" alt="" referrerpolicy="no-referrer"><b>여백</b><span>삶</span></a>
 </nav>
 
 <section class="kw line" id="line">
