@@ -2255,3 +2255,10 @@ body.page-column::after { opacity: 0.06; }
 .page-about .about-story .about-fold__icon { margin-top: -12px; }
 .page-about .about-story + .about-process { padding-top: clamp(140px, 16vw, 220px) !important; }
 @media (max-width: 600px) { .page-about .about-story .about-fold__icon { margin-top: -12px; } }
+
+/* PROCESS 도 접기 목록 맨 아래 */
+.page-about .about-story + .about-process { padding-top: 0 !important; margin-top: 0 !important; }
+.page-about .about-story .about-fold { border-bottom: 0; }
+.page-about .about-process .about-fold { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
+.page-about .about-process .about-fold__body { padding-top: 16px; }
+.page-about .about-process { padding-bottom: clamp(80px, 10vw, 140px); }

@@ -212,11 +212,13 @@
         <!-- 작업 프로세스 -->
         <section class="about-approach about-process" id="howwework" aria-labelledby="approach-title">
             <div class="container">
-                <div class="about-meta about-meta--row">
-                    <span>PROCESS</span>
-                    <h2 class="about-meta__note" id="approach-title">첫 설문부터 최종 공유까지, 14단계를 함께.</h2>
-                </div>
-
+                <details class="about-fold">
+                    <summary class="about-meta about-meta--row about-fold__head">
+                        <span>PROCESS</span>
+                        <span class="about-meta__note" id="approach-title">첫 설문부터 최종 공유까지, 14단계를 함께.</span>
+                        <span class="about-service__icon about-fold__icon" aria-hidden="true"></span>
+                    </summary>
+                    <div class="about-fold__body">
                 <ol class="about-process__list" role="list">
                     <li class="about-process__item">
                         <span class="about-process__number" aria-hidden="true">01</span>
@@ -330,6 +332,8 @@
                         </div>
                     </li>
                 </ol>
+                    </div>
+                </details>
             </div>
         </section>
 
