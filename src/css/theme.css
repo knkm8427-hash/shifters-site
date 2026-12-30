@@ -2045,3 +2045,220 @@ body.page-contact::after { opacity: 0.06; }
 @media (max-width: 600px) {
   .page-works .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 20px; row-gap: 40px; }
 }
+
+/* ========================================================
+   2026-12 방향 정리 반영: 철학 첫 줄, HOW WE WORK, WITH SHIFTERS, WE WORK WITH, COLUMN
+   ======================================================== */
+.arc-pinned__lead { display: block; margin-bottom: 14px; font-weight: 800; font-size: 15px; letter-spacing: -0.01em; }
+
+.page-about .about-method,
+.page-about .about-with { padding-top: clamp(120px, 14vw, 200px); }
+.page-about .about-method + .about-services { padding-top: clamp(120px, 14vw, 200px); }
+.about-method__list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px;
+  margin: 0; padding: 0; list-style: none;
+}
+.about-method__list li { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); padding-top: 20px; }
+.about-method__no { display: block; font-size: 10px; letter-spacing: .18em; color: var(--color-muted); margin-bottom: 14px; }
+.about-method__list h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; letter-spacing: .12em; }
+.about-method__list p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-muted); word-break: keep-all; }
+
+.about-with__list { margin: 0; }
+.about-with__list > div {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px;
+  padding: 22px 0; border-top: 1px solid var(--arc-line, rgba(20,20,20,.12));
+}
+.about-with__list > div:first-child { border-top: 0; padding-top: 0; }
+.about-with__list dt { font-size: 14px; color: var(--color-muted); }
+.about-with__list dd { margin: 0; font-size: 14px; font-weight: 700; color: var(--color-text); word-break: keep-all; }
+.page-about .about-with + .about-process { margin-top: 0; padding-top: clamp(120px, 14vw, 200px); }
+
+@media (max-width: 760px) {
+  .about-method__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .about-with__list > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; }
+  .about-with__list dt, .about-with__list dd { font-size: 13px; }
+}
+
+/* CONTACT — WE WORK WITH */
+.page-contact .contact-fit { width: 100%; max-width: min(440px, 80vw); margin-inline: auto; text-align: left; }
+.contact-fit__label { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+.contact-fit__list { margin: 0; padding: 0; list-style: none; }
+.contact-fit__list li { padding: 10px 0; border-top: 1px solid rgba(20,20,20,.12); font-size: 12.5px; line-height: 1.6; word-break: keep-all; }
+.contact-fit__list li:first-child { border-top: 0; }
+.contact-fit__note { margin: 18px 0 0; font-size: 12.5px; color: var(--color-muted); word-break: keep-all; }
+
+/* COLUMN 목록 */
+body.page-column { --arc-paper: #fbfbfa; --color-background: #fbfbfa; background: #fbfbfa; }
+body.page-column::after { opacity: 0.06; }
+.column-index { max-width: 760px; margin-inline: auto; padding-bottom: clamp(80px, 10vw, 140px); }
+.column-index__label { margin: clamp(32px, 6vw, 80px) 0 10px; text-align: center; font-size: 10px; font-weight: 400; letter-spacing: .32em; }
+.column-index__sub { margin: 0 0 clamp(56px, 8vw, 110px); text-align: center; font-size: 12.5px; color: var(--color-muted); }
+.column-list { margin: 0; padding: 0; list-style: none; }
+.column-list__item a {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 26px 0; border-top: 1px solid rgba(20,20,20,.12); color: inherit; text-decoration: none;
+}
+.column-list__item:first-child a { border-top: 0; }
+.column-list__no, .column-list__date { font-size: 10px; letter-spacing: .18em; color: var(--color-muted); }
+.column-list__title { font-size: 15px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+.column-list__title small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 400; color: var(--color-muted); }
+.column-list__item a:hover .column-list__title { text-decoration: underline; text-underline-offset: 4px; }
+
+/* COLUMN 글 */
+.column-post { max-width: 600px; margin-inline: auto; padding-bottom: clamp(80px, 10vw, 140px); }
+.column-post__head { margin: clamp(32px, 6vw, 80px) 0 clamp(48px, 6vw, 72px); text-align: center; }
+.column-post__meta { display: flex; justify-content: center; gap: 14px; margin: 0 0 22px; font-size: 10px; letter-spacing: .2em; color: var(--color-muted); }
+.column-post__meta a { color: inherit; }
+.column-post__title { margin: 0 0 10px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; word-break: keep-all; }
+.column-post__subtitle { margin: 0; font-size: 13px; color: var(--color-muted); }
+.column-post__body { font-size: 14px; line-height: 1.95; color: var(--color-text); word-break: keep-all; }
+.column-post__body p, .column-post__body ul, .column-post__body ol { margin: 0 0 1.4em; }
+.column-post__body h2 { margin: 2.6em 0 1em; font-size: 15px; font-weight: 800; }
+.column-post__body blockquote { margin: 1.6em 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--color-text); font-size: 13.5px; color: var(--color-muted); }
+.column-post__body ul, .column-post__body ol { padding-left: 1.2em; }
+.column-post__body li { margin-bottom: .5em; }
+.column-post__foot { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(20,20,20,.12); text-align: center; }
+.column-post__sign { margin: 0 0 24px; font-size: 12px; letter-spacing: .04em; color: var(--color-muted); }
+.column-post__nav { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; font-size: 12.5px; }
+.column-post__nav a { color: inherit; }
+@media (max-width: 600px) {
+  .column-list__item a { grid-template-columns: 32px minmax(0, 1fr); }
+  .column-list__date { grid-column: 2; }
+  .column-post__body { font-size: 13.5px; }
+}
+/* HOW WE WORK: 다른 섹션처럼 제목 바로 아래 실선 없음 */
+.about-method__list li { border-top: 0; padding-top: 0; }
+@media (max-width: 760px) {
+  .about-method__list li:nth-child(n+3) { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); padding-top: 20px; }
+}
+
+/* ABOUT — WHO WE ARE (WHY · HOW · WHAT) */
+.page-about .about-who { padding-top: clamp(120px, 14vw, 200px); }
+.page-about .about-who + .about-method { padding-top: clamp(120px, 14vw, 200px); }
+.about-who__list { margin: 0; }
+.about-who__list > div {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: baseline;
+  padding: 18px 0; border-top: 1px solid var(--arc-line, rgba(20,20,20,.12));
+}
+.about-who__list > div:first-child { border-top: 0; padding-top: 0; }
+.about-who__list dt { font-size: 14px; font-weight: 800; letter-spacing: .12em; }
+.about-who__list dd { margin: 0; font-size: 15px; font-weight: 700; word-break: keep-all; }
+.about-who__note { margin: 36px 0 0; max-width: 560px; font-size: 13px; line-height: 1.8; color: var(--color-muted); word-break: keep-all; }
+
+/* ABOUT — BRAND STORY (접힘) */
+.page-about .about-story { padding-top: clamp(120px, 14vw, 200px); padding-bottom: 40px; }
+.about-story__fold > summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 0 0 22px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 700;
+  border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12));
+}
+.about-story__fold > summary::-webkit-details-marker { display: none; }
+.about-story__fold[open] .about-service__icon::after { transform: rotate(0); }
+.about-story__list { margin: 0; }
+.about-story__list > div {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: baseline;
+  padding: 18px 0; border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12));
+}
+.about-story__list dt { font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+.about-story__list dt small { display: block; margin-top: 4px; font-size: 11px; font-weight: 400; letter-spacing: 0; color: var(--color-muted); }
+.about-story__list dd { margin: 0; font-size: 13.5px; line-height: 1.75; word-break: keep-all; }
+
+/* CONTACT — 질문 */
+.contact-fit__question { margin: 0 0 18px; font-size: 14px; font-weight: 700; line-height: 1.7; word-break: keep-all; }
+
+/* COLUMN — 본문 이미지 (4:3) */
+.column-post__body figure { margin: 2.4em 0; }
+.column-post__body figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.column-post__body figcaption { margin-top: 10px; font-size: 11px; letter-spacing: .08em; color: var(--color-muted); }
+@media (min-width: 900px) { .column-post__body figure.wide { margin-left: -100px; margin-right: -100px; } }
+
+@media (max-width: 760px) {
+  .about-who__list > div { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .about-who__list dd { font-size: 13.5px; }
+  .about-story__list > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+
+/* ABOUT — 섹션 접기 (WHO WE ARE · METHOD · WHAT WE DO · BRAND STORY) */
+.page-about .about-who { padding-top: clamp(140px, 16vw, 240px) !important; }
+.page-about .about-who + .about-method,
+.page-about .about-method + .about-services { padding-top: 0 !important; margin-top: 0; }
+.page-about .about-services { padding-bottom: 0; }
+.about-fold { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
+.about-who .about-fold { border-top: 0; }
+.about-services .about-fold { border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
+.about-page .about-fold > .about-fold__head {
+  position: relative; display: flex; cursor: pointer; list-style: none;
+  margin: 0 !important; padding: 30px 48px 30px 0;
+}
+.about-who .about-fold > .about-fold__head { padding-top: 0; }
+.about-fold > summary::-webkit-details-marker { display: none; }
+.about-fold__icon { position: absolute; right: 0; top: 50%; margin-top: -12px; }
+.about-who .about-fold__icon { margin-top: -27px; }
+.about-fold[open] > summary .about-fold__icon::after { transform: rotate(0); }
+.about-fold__body { padding: 8px 0 48px; }
+.page-about .about-services .about-service-list .about-service:last-child { border-bottom: 0; }
+
+/* WHO WE ARE — 강약 */
+.about-who__list dt { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--color-text); }
+.about-who__list dd { font-size: 15px; font-weight: 400; color: var(--color-text); }
+.about-who__note { display: none; }
+
+/* METHOD — WHAT WE DO 처럼 세로 목록 */
+.about-page .about-method__list { display: block; }
+.about-page .about-method__list li {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: baseline;
+  padding: 22px 0 !important; border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)) !important;
+}
+.about-page .about-method__list li:first-child { border-top: 0 !important; padding-top: 0 !important; }
+.about-page .about-method__no { grid-row: span 2; margin: 0; font-size: 11px; letter-spacing: .1em; }
+.about-page .about-method__list h3 { margin: 0 0 6px; }
+.about-page .about-method__list p { font-size: 14px; }
+
+/* PROCESS / BRAND STORY 간격 */
+.page-about .about-services + .about-process { padding-top: clamp(140px, 16vw, 220px) !important; }
+.page-about .about-story { padding-top: clamp(120px, 14vw, 200px) !important; }
+.about-story .about-fold { border-top: 0; border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
+.about-story .about-fold > .about-fold__head { padding-top: 0; }
+.about-story .about-fold__icon { margin-top: -27px; }
+.about-story__list > div:first-child { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
+.about-story__list > div:last-child { border-bottom: 0; }
+
+@media (max-width: 600px) {
+  .about-page .about-fold > .about-fold__head { flex-direction: column; gap: 6px; padding-right: 40px; }
+  .about-page .about-meta--row .about-meta__note--wrap { white-space: normal; line-height: 1.6; }
+  .about-who .about-fold__icon, .about-story .about-fold__icon { margin-top: -20px; }
+  .about-page .about-method__list li { grid-template-columns: 52px minmax(0, 1fr); }
+  .about-page .about-method__list p { font-size: 13px; }
+}
+.about-page .about-fold__head .about-meta__note {
+  letter-spacing: 0 !important; text-transform: none !important; font-size: 13px !important;
+  font-weight: 400 !important; color: var(--color-muted) !important;
+}
+@media (max-width: 600px) { .about-page .about-fold__head .about-meta__note { font-size: clamp(11px, 3.3vw, 13px) !important; } }
+
+/* WHO WE ARE 문장 = METHOD 설명과 같은 크기·색 */
+.about-who__list dd { font-size: 14px !important; font-weight: 400 !important; color: var(--color-muted) !important; line-height: 1.7; }
+@media (max-width: 760px) { .about-who__list dd { font-size: 13px !important; } }
+/* BRAND STORY 를 WHAT WE DO 아래 접기 목록에 이어 붙임 */
+.page-about .about-services + .about-story { padding-top: 0 !important; }
+.about-services + .about-story .about-fold > .about-fold__head { padding-top: 30px; }
+.about-services + .about-story .about-fold__icon { margin-top: -12px; }
+.page-about .about-story + .about-process { padding-top: clamp(140px, 16vw, 220px) !important; }
+
+/* 새 순서: WHO WE ARE → WHAT WE DO → METHOD → BRAND STORY (하나의 접기 목록) */
+.page-about .about-who ~ .about-services,
+.page-about .about-who ~ .about-method,
+.page-about .about-who ~ .about-story { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; }
+.page-about .about-services .about-fold { border-bottom: 0; }
+.page-about .about-story .about-fold { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
+.page-about .about-story .about-fold > .about-fold__head { padding-top: 30px; }
+.page-about .about-story .about-fold__icon { margin-top: -12px; }
+.page-about .about-story + .about-process { padding-top: clamp(140px, 16vw, 220px) !important; }
+@media (max-width: 600px) { .page-about .about-story .about-fold__icon { margin-top: -12px; } }
+
+/* PROCESS 도 접기 목록 맨 아래 */
+.page-about .about-story + .about-process { padding-top: 0 !important; margin-top: 0 !important; }
+.page-about .about-story .about-fold { border-bottom: 0; }
+.page-about .about-process .about-fold { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
+.page-about .about-process .about-fold__body { padding-top: 16px; }
+.page-about .about-process { padding-bottom: clamp(80px, 10vw, 140px); }
