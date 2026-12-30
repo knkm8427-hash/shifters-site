@@ -4,10 +4,10 @@ no: 03
 title: 발견하고, 해석하고, 표현한다
 subtitle: 쉬프터즈의 브랜드 연구법
 date: 2026-12-30
+cover: image/column/03-method.jpg
 summary: 콘텐츠 제작 기술은 점점 보편화되고 있습니다. 그렇다면 남는 것은 무엇일까요. 쉬프터즈가 모든 프로젝트에 공통으로 던지는 다섯 가지 질문을 소개합니다.
 ---
 
-![Discover — Interpret — Express — Verify](image/column/03-method.jpg)
 
 요즘은 누구나 휴대폰 하나로 꽤 그럴듯한 영상을 만들고, AI로 디자인 시안을 몇 초 만에 뽑아냅니다. 콘텐츠를 만드는 기술은 앞으로 더 보편화될 겁니다. 그렇다면 크리에이티브 파트너에게 남는 가치는 무엇일까요.
 

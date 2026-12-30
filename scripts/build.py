@@ -66,7 +66,7 @@ def md_to_html(md: str) -> str:
         lines = [l.rstrip() for l in para.splitlines()]
         im = re.match(r"!\[(.*?)\]\((.+?)\)$", lines[0])
         if im and len(lines) == 1:
-            cls = ' class="wide"' if not any("<figure" in b for b in out) else ""
+            cls = ""
             cap = f"<figcaption>{esc(im.group(1))}</figcaption>" if im.group(1) else ""
             out.append(f'<figure{cls}><img src="../{esc(im.group(2))}" alt="{esc(im.group(1))}" loading="lazy" width="1600" height="1200">{cap}</figure>')
         elif lines[0].startswith("## "):
@@ -114,7 +114,8 @@ def render_columns(src: Path, out: Path, preview: bool) -> list:
         page = (t.replace("{{TITLE}}", esc(title)).replace("{{DESC}}", esc(c.get("summary", "")))
                  .replace("{{H1}}", esc(c["title"])).replace("{{SUBTITLE}}", esc(c.get("subtitle", "")))
                  .replace("{{NO}}", esc(c.get("no", ""))).replace("{{DATE}}", esc(c.get("date", "").replace("-", ".")))
-                 .replace("{{BODY}}", md_to_html(c["body"])).replace("{{NAV}}", "".join(nav)))
+                 .replace("{{BODY}}", md_to_html(c["body"])).replace("{{NAV}}", "".join(nav))
+                 .replace("{{COVER}}", f'            <figure class="column-post__cover"><img src="../{esc(c["cover"])}" alt="" width="1600" height="1200"></figure>' if c.get("cover") else ""))
         import re as _re
         stamp = dt.datetime.now().strftime("%Y%m%d%H%M")
         page = _re.sub(r'((?:href|src)="\.\./(?:css|js)/[^"?]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={stamp}"', page)

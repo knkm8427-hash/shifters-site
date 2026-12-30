@@ -47,6 +47,7 @@
 
     <main class="site-main column-page" id="main-content" tabindex="-1">
         <article class="column-post container">
+{{COVER}}
             <header class="column-post__head">
                 <p class="column-post__meta"><a href="/column">COLUMN</a> <span>{{NO}}</span> <span>{{DATE}}</span></p>
                 <h1 class="column-post__title">{{H1}}</h1>

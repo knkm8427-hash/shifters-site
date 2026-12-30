@@ -2262,3 +2262,8 @@ body.page-column::after { opacity: 0.06; }
 .page-about .about-process .about-fold { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
 .page-about .about-process .about-fold__body { padding-top: 16px; }
 .page-about .about-process { padding-bottom: clamp(80px, 10vw, 140px); }
+/* 칼럼 표지 이미지 (제목 위) */
+.column-post__cover { margin: clamp(32px, 5vw, 64px) 0 0; }
+.column-post__cover img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 900px) { .column-post__cover { margin-left: -100px; margin-right: -100px; } }
+.column-post__cover + .column-post__head { margin-top: clamp(36px, 5vw, 56px); }
