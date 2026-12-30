@@ -2235,3 +2235,12 @@ body.page-column::after { opacity: 0.06; }
   font-weight: 400 !important; color: var(--color-muted) !important;
 }
 @media (max-width: 600px) { .about-page .about-fold__head .about-meta__note { font-size: clamp(11px, 3.3vw, 13px) !important; } }
+
+/* WHO WE ARE 문장 = METHOD 설명과 같은 크기·색 */
+.about-who__list dd { font-size: 14px !important; font-weight: 400 !important; color: var(--color-muted) !important; line-height: 1.7; }
+@media (max-width: 760px) { .about-who__list dd { font-size: 13px !important; } }
+/* BRAND STORY 를 WHAT WE DO 아래 접기 목록에 이어 붙임 */
+.page-about .about-services + .about-story { padding-top: 0 !important; }
+.about-services + .about-story .about-fold > .about-fold__head { padding-top: 30px; }
+.about-services + .about-story .about-fold__icon { margin-top: -12px; }
+.page-about .about-story + .about-process { padding-top: clamp(140px, 16vw, 220px) !important; }
