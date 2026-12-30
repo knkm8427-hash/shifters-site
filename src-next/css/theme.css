@@ -2273,3 +2273,8 @@ body.page-column::after { opacity: 0.06; }
 .column-post__body h2 { margin: 4.4em 0 1.4em; }
 .column-post__body figure { margin: 4em 0; }
 .column-post__body figure + h2 { margin-top: 0; }
+/* 칼럼 제목: 검은 띠 위 흰 글씨 (메인 View all works 와 같은 라벨) */
+.column-post__title { display: inline; padding: 2px 8px; background: #141414; color: #fbfbfa; line-height: 1.75; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.column-post__head .column-post__title + .column-post__subtitle { margin-top: 18px; }
+.column-post__title { display: inline-block; max-width: 100%; padding: 6px 12px 7px; line-height: 1.45; }
+.column-post__title { padding: 2px 8px 3px; line-height: 1.4; }
