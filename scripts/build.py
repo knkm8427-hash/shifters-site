@@ -59,6 +59,7 @@ def md_to_html(md: str) -> str:
 
     def inline(t: str) -> str:
         t = esc(t)
+        t = re.sub(r"\+\+(.+?)\+\+", r"<u>\1</u>", t)
         return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
 
     out, block = [], []
