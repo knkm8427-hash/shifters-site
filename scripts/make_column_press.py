@@ -21,6 +21,7 @@ n=np.zeros(b.shape,np.uint8); cv2.randn(n,128,7); b=cv2.addWeighted(b,1,n,1,-128
 rgb=cv2.cvtColor(b,cv2.COLOR_GRAY2RGB)
 rgb=cv2.addWeighted(rgb,1,np.full_like(rgb,(232,230,236)),0,0)
 img=Image.fromarray(rgb)
+img.save('/tmp/press_bg.png')
 d=ImageDraw.Draw(img)
 f=ImageFont.truetype('/tmp/fnt/RobotoMono.ttf',30); f.set_variation_by_axes([400])
 def spread(words,y,x0=56,x1=W-56):
