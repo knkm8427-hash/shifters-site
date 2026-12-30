@@ -69,7 +69,7 @@ def md_to_html(md: str) -> str:
         if im and len(lines) == 1:
             cls = ""
             cap = f"<figcaption>{esc(im.group(1))}</figcaption>" if im.group(1) else ""
-            out.append(f'<figure{cls}><img src="../{esc(im.group(2))}" alt="{esc(im.group(1))}" loading="lazy" width="1600" height="1200">{cap}</figure>')
+            out.append(f'<figure{cls}><img src="../{esc(im.group(2))}?v={dt.datetime.now().strftime('%Y%m%d%H%M')}" alt="{esc(im.group(1))}" loading="lazy" width="1600" height="1200">{cap}</figure>')
         elif lines[0].startswith("## "):
             out.append(f"<h2>{inline(lines[0][3:])}</h2>")
         elif all(l.startswith(">") for l in lines):
