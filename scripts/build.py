@@ -64,7 +64,12 @@ def md_to_html(md: str) -> str:
     out, block = [], []
     for para in re.split(r"\n\s*\n", md.strip()):
         lines = [l.rstrip() for l in para.splitlines()]
-        if lines[0].startswith("## "):
+        im = re.match(r"!\[(.*?)\]\((.+?)\)$", lines[0])
+        if im and len(lines) == 1:
+            cls = ' class="wide"' if not any("<figure" in b for b in out) else ""
+            cap = f"<figcaption>{esc(im.group(1))}</figcaption>" if im.group(1) else ""
+            out.append(f'<figure{cls}><img src="../{esc(im.group(2))}" alt="{esc(im.group(1))}" loading="lazy" width="1600" height="1200">{cap}</figure>')
+        elif lines[0].startswith("## "):
             out.append(f"<h2>{inline(lines[0][3:])}</h2>")
         elif all(l.startswith(">") for l in lines):
             out.append("<blockquote>" + "<br>".join(inline(l.lstrip("> ")) for l in lines) + "</blockquote>")
