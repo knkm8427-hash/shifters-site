@@ -2262,3 +2262,19 @@ body.page-column::after { opacity: 0.06; }
 .page-about .about-process .about-fold { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
 .page-about .about-process .about-fold__body { padding-top: 16px; }
 .page-about .about-process { padding-bottom: clamp(80px, 10vw, 140px); }
+/* 칼럼 표지 이미지 (제목 위) */
+.column-post__cover { margin: clamp(32px, 5vw, 64px) 0 0; }
+.column-post__cover img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 900px) { .column-post__cover { margin-left: -100px; margin-right: -100px; } }
+.column-post__cover + .column-post__head { margin-top: clamp(36px, 5vw, 56px); }
+.column-post__body u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+/* 칼럼 단락 간격 넓게 (약 3~4줄) */
+.column-post__body p, .column-post__body ul, .column-post__body ol, .column-post__body blockquote { margin: 0 0 3.6em; }
+.column-post__body h2 { margin: 4.4em 0 1.4em; }
+.column-post__body figure { margin: 4em 0; }
+.column-post__body figure + h2 { margin-top: 0; }
+/* 칼럼 제목: 검은 띠 위 흰 글씨 (메인 View all works 와 같은 라벨) */
+.column-post__title { display: inline; padding: 2px 8px; background: #141414; color: #fbfbfa; line-height: 1.75; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.column-post__head .column-post__title + .column-post__subtitle { margin-top: 18px; }
+.column-post__title { display: inline-block; max-width: 100%; padding: 6px 12px 7px; line-height: 1.45; }
+.column-post__title { padding: 2px 8px 3px; line-height: 1.4; }

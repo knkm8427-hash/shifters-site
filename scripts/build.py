@@ -34,7 +34,7 @@ COLUMNS_DIR = ROOT / "data" / "columns"
 LIVE_COLUMNS: list = []
 
 
-def load_columns() -> list:
+def load_columns(preview: bool = True) -> list:
     """data/columns/*.md (머리말 + 본문)를 읽어 최신순 목록으로 돌려줍니다."""
     import re
     items = []
@@ -45,7 +45,7 @@ def load_columns() -> list:
             continue
         meta = dict(l.split(":", 1) for l in m.group(1).splitlines() if ":" in l)
         meta = {k.strip(): v.strip() for k, v in meta.items()}
-        if meta.get("draft") == "true":
+        if meta.get("draft") == "true" or (not preview and meta.get("preview_only") == "true"):
             continue
         meta["body"] = m.group(2).strip()
         items.append(meta)
@@ -88,7 +88,7 @@ def render_columns(src: Path, out: Path, preview: bool) -> list:
     tpl = src / "column-post.tpl"
     if not (src / "column.html").exists() or not tpl.exists():
         return []
-    cols = load_columns()
+    cols = load_columns(preview)
     (out / "column-post.tpl").unlink(missing_ok=True)
     rows = []
     for c in cols:
