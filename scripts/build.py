@@ -28,7 +28,116 @@ PAGES = {
     "works.html": "/works",
     "about.html": "/about",
     "contact.html": "/contact",
+    "column.html": "/column",
 }
+COLUMNS_DIR = ROOT / "data" / "columns"
+LIVE_COLUMNS: list = []
+
+
+def load_columns() -> list:
+    """data/columns/*.md (머리말 + 본문)를 읽어 최신순 목록으로 돌려줍니다."""
+    import re
+    items = []
+    for f in sorted(COLUMNS_DIR.glob("*.md")) if COLUMNS_DIR.exists() else []:
+        raw = f.read_text(encoding="utf-8")
+        m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
+        if not m:
+            continue
+        meta = dict(l.split(":", 1) for l in m.group(1).splitlines() if ":" in l)
+        meta = {k.strip(): v.strip() for k, v in meta.items()}
+        if meta.get("draft") == "true":
+            continue
+        meta["body"] = m.group(2).strip()
+        items.append(meta)
+    items.sort(key=lambda c: (c.get("date", ""), c.get("no", "")), reverse=True)
+    return items
+
+
+def md_to_html(md: str) -> str:
+    """칼럼용 아주 작은 마크다운 변환기: ## 제목, > 인용, - 목록, 1. 목록, **굵게**, 문단."""
+    import re
+
+    def inline(t: str) -> str:
+        t = esc(t)
+        return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+
+    out, block = [], []
+    for para in re.split(r"\n\s*\n", md.strip()):
+        lines = [l.rstrip() for l in para.splitlines()]
+        if lines[0].startswith("## "):
+            out.append(f"<h2>{inline(lines[0][3:])}</h2>")
+        elif all(l.startswith(">") for l in lines):
+            out.append("<blockquote>" + "<br>".join(inline(l.lstrip("> ")) for l in lines) + "</blockquote>")
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            out.append("<ol>" + "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in lines) + "</ol>")
+        else:
+            out.append("<p>" + "<br>".join(inline(l) for l in lines) + "</p>")
+    return "\n".join("                " + b for b in out)
+
+
+def render_columns(src: Path, out: Path, preview: bool) -> list:
+    """column.html 목록과 column/<slug>.html 글 페이지를 만듭니다. 템플릿이 없으면 건너뜁니다."""
+    tpl = src / "column-post.tpl"
+    if not (src / "column.html").exists() or not tpl.exists():
+        return []
+    cols = load_columns()
+    (out / "column-post.tpl").unlink(missing_ok=True)
+    rows = []
+    for c in cols:
+        href = f"column/{c['slug']}.html" if preview else f"/column/{c['slug']}"
+        rows.append(
+            f'                <li class="column-list__item"><a href="{href}">'
+            f'<span class="column-list__no">{esc(c.get("no", ""))}</span>'
+            f'<span class="column-list__title">{esc(c["title"])}<small>{esc(c.get("subtitle", ""))}</small></span>'
+            f'<span class="column-list__date">{esc(c.get("date", "").replace("-", "."))}</span></a></li>'
+        )
+    lp = out / "column.html"
+    lp.write_text(lp.read_text(encoding="utf-8").replace("<!--COLUMN_LIST-->", "\n".join(rows)), encoding="utf-8")
+    (out / "column").mkdir(exist_ok=True)
+    t = tpl.read_text(encoding="utf-8")
+    for i, c in enumerate(cols):
+        nav = []
+        if i + 1 < len(cols):
+            o = cols[i + 1]
+            nav.append(f'<a href="{o["slug"]}{".html" if preview else ""}">← {esc(o["title"])}</a>')
+        if i > 0:
+            o = cols[i - 1]
+            nav.append(f'<a href="{o["slug"]}{".html" if preview else ""}">{esc(o["title"])} →</a>')
+        title = f'{c["title"]} — 쉬프터즈 칼럼'
+        page = (t.replace("{{TITLE}}", esc(title)).replace("{{DESC}}", esc(c.get("summary", "")))
+                 .replace("{{H1}}", esc(c["title"])).replace("{{SUBTITLE}}", esc(c.get("subtitle", "")))
+                 .replace("{{NO}}", esc(c.get("no", ""))).replace("{{DATE}}", esc(c.get("date", "").replace("-", ".")))
+                 .replace("{{BODY}}", md_to_html(c["body"])).replace("{{NAV}}", "".join(nav)))
+        import re as _re
+        stamp = dt.datetime.now().strftime("%Y%m%d%H%M")
+        page = _re.sub(r'((?:href|src)="\.\./(?:css|js)/[^"?]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={stamp}"', page)
+        url = f"{BASE}/column/{c['slug']}"
+        if preview:
+            page = page.replace("</title>", '</title>\n    <meta name="robots" content="noindex,nofollow">', 1)
+            for k, v in {"/works": "../works.html", "/about": "../about.html", "/contact": "../contact.html",
+                         "/column": "../column.html", "/": "../index.html"}.items():
+                page = page.replace(f'href="{k}"', f'href="{v}"')
+        else:
+            og = BASE + "/" + SITE["og_image"]
+            art = {"@context": "https://schema.org", "@type": "Article", "headline": c["title"],
+                   "description": c.get("summary", ""), "datePublished": c.get("date", ""),
+                   "author": {"@type": "Person", "name": "김나경"},
+                   "publisher": {"@type": "Organization", "name": "SHIFTERS"}, "image": og, "mainEntityOfPage": url}
+            tags = [f'<link rel="canonical" href="{url}">',
+                    f'<meta name="naver-site-verification" content="{SITE["naver_site_verification"]}">',
+                    '<meta name="robots" content="index,follow">', '<meta property="og:type" content="article">',
+                    '<meta property="og:site_name" content="SHIFTERS 쉬프터즈">',
+                    f'<meta property="og:title" content="{esc(title)}">',
+                    f'<meta property="og:description" content="{esc(c.get("summary", ""))}">',
+                    f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{og}">',
+                    '<link rel="alternate" type="application/rss+xml" title="SHIFTERS COLUMN" href="/rss.xml">',
+                    '<link rel="icon" href="/favicon.png" type="image/png">',
+                    '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + "</script>"]
+            page = page.replace("</title>", "</title>\n    " + "\n    ".join(tags), 1)
+        (out / "column" / f"{c['slug']}.html").write_text(page, encoding="utf-8")
+    return cols
 
 
 def esc(value: str) -> str:
@@ -125,6 +234,8 @@ def render_pages(src: Path, out: Path, works: list, preview: bool) -> None:
     total = len(works)
     for page in PAGES:
         p = out / page
+        if not p.exists():
+            continue
         text = p.read_text(encoding="utf-8")
         if page == "works.html":
             text = text.replace("<!--WORKS_GRID-->", "".join(card_html(i, n + 1, True) for n, i in enumerate(works)))
@@ -138,12 +249,16 @@ def render_pages(src: Path, out: Path, works: list, preview: bool) -> None:
         if preview:
             # 디자인 확인용: 검색엔진 수집 안 함, 하위 경로에서도 열리도록 상대 링크
             text = text.replace("</title>", '</title>\n    <meta name="robots" content="noindex,nofollow">', 1)
-            for k, v in {"/works": "works.html", "/about": "about.html", "/contact": "contact.html", "/": "index.html"}.items():
+            for k, v in {"/works": "works.html", "/about": "about.html", "/contact": "contact.html", "/column": "column.html", "/": "index.html"}.items():
                 text = text.replace(f'href="{k}"', f'href="{v}"')
             text = text.replace('src="media/', 'src="../media/').replace('poster="media/', 'poster="../media/').replace('data-poster="media/', 'data-poster="../media/').replace('data-preview-src="media/', 'data-preview-src="../media/').replace('data-video="media/', 'data-video="../media/')
         else:
             text = text.replace("</title>", "</title>\n    " + seo_head(page, text), 1)
         p.write_text(text, encoding="utf-8")
+    out_cols = render_columns(src, out, preview)
+    if not preview:
+        global LIVE_COLUMNS
+        LIVE_COLUMNS = out_cols
     if preview:
         js = out / "js" / "works-pagination.js"
         if js.exists():
@@ -167,10 +282,22 @@ def build() -> None:
     (DIST / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nDisallow: /preview/\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8"
     )
-    urls = "\n".join(
-        f"  <url>\n    <loc>{BASE + ('/' if path == '/' else path)}</loc>\n    <lastmod>{today}</lastmod>\n  </url>"
-        for path in PAGES.values()
-    )
+    locs = [(BASE + ("/" if path == "/" else path), today) for page, path in PAGES.items() if (DIST / page).exists()]
+    locs += [(f"{BASE}/column/{c['slug']}", c.get("date") or today) for c in LIVE_COLUMNS]
+    urls = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>" for u, d in locs)
+    if LIVE_COLUMNS:  # 네이버·구글이 새 칼럼을 빨리 가져가도록 RSS
+        from email.utils import format_datetime
+        def rfc(d):
+            return format_datetime(dt.datetime.fromisoformat(d + "T09:00:00+09:00"))
+        items = "".join(
+            f"<item><title>{esc(c['title'])}</title><link>{BASE}/column/{c['slug']}</link>"
+            f"<guid>{BASE}/column/{c['slug']}</guid><description>{esc(c.get('summary', ''))}</description>"
+            f"<pubDate>{rfc(c.get('date') or today)}</pubDate></item>\n" for c in LIVE_COLUMNS)
+        (DIST / "rss.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+            f"<title>SHIFTERS COLUMN</title><link>{BASE}/column</link>"
+            "<description>쉬프터즈가 브랜드를 바라보며 하는 생각들</description><language>ko</language>\n"
+            f"{items}</channel></rss>\n", encoding="utf-8")
     (DIST / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

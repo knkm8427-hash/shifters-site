@@ -2045,3 +2045,89 @@ body.page-contact::after { opacity: 0.06; }
 @media (max-width: 600px) {
   .page-works .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 20px; row-gap: 40px; }
 }
+
+/* ========================================================
+   2026-12 방향 정리 반영: 철학 첫 줄, HOW WE WORK, WITH SHIFTERS, WE WORK WITH, COLUMN
+   ======================================================== */
+.arc-pinned__lead { display: block; margin-bottom: 14px; font-weight: 800; font-size: 15px; letter-spacing: -0.01em; }
+
+.page-about .about-method,
+.page-about .about-with { padding-top: clamp(120px, 14vw, 200px); }
+.page-about .about-method + .about-services { padding-top: clamp(120px, 14vw, 200px); }
+.about-method__list {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px;
+  margin: 0; padding: 0; list-style: none;
+}
+.about-method__list li { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); padding-top: 20px; }
+.about-method__no { display: block; font-size: 10px; letter-spacing: .18em; color: var(--color-muted); margin-bottom: 14px; }
+.about-method__list h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; letter-spacing: .12em; }
+.about-method__list p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-muted); word-break: keep-all; }
+
+.about-with__list { margin: 0; }
+.about-with__list > div {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px;
+  padding: 22px 0; border-top: 1px solid var(--arc-line, rgba(20,20,20,.12));
+}
+.about-with__list > div:first-child { border-top: 0; padding-top: 0; }
+.about-with__list dt { font-size: 14px; color: var(--color-muted); }
+.about-with__list dd { margin: 0; font-size: 14px; font-weight: 700; color: var(--color-text); word-break: keep-all; }
+.page-about .about-with + .about-process { margin-top: 0; padding-top: clamp(120px, 14vw, 200px); }
+
+@media (max-width: 760px) {
+  .about-method__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .about-with__list > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; }
+  .about-with__list dt, .about-with__list dd { font-size: 13px; }
+}
+
+/* CONTACT — WE WORK WITH */
+.page-contact .contact-fit { width: 100%; max-width: min(440px, 80vw); margin-inline: auto; text-align: left; }
+.contact-fit__label { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+.contact-fit__list { margin: 0; padding: 0; list-style: none; }
+.contact-fit__list li { padding: 10px 0; border-top: 1px solid rgba(20,20,20,.12); font-size: 12.5px; line-height: 1.6; word-break: keep-all; }
+.contact-fit__list li:first-child { border-top: 0; }
+.contact-fit__note { margin: 18px 0 0; font-size: 12.5px; color: var(--color-muted); word-break: keep-all; }
+
+/* COLUMN 목록 */
+body.page-column { --arc-paper: #fbfbfa; --color-background: #fbfbfa; background: #fbfbfa; }
+body.page-column::after { opacity: 0.06; }
+.column-index { max-width: 760px; margin-inline: auto; padding-bottom: clamp(80px, 10vw, 140px); }
+.column-index__label { margin: clamp(32px, 6vw, 80px) 0 10px; text-align: center; font-size: 10px; font-weight: 400; letter-spacing: .32em; }
+.column-index__sub { margin: 0 0 clamp(56px, 8vw, 110px); text-align: center; font-size: 12.5px; color: var(--color-muted); }
+.column-list { margin: 0; padding: 0; list-style: none; }
+.column-list__item a {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 26px 0; border-top: 1px solid rgba(20,20,20,.12); color: inherit; text-decoration: none;
+}
+.column-list__item:first-child a { border-top: 0; }
+.column-list__no, .column-list__date { font-size: 10px; letter-spacing: .18em; color: var(--color-muted); }
+.column-list__title { font-size: 15px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+.column-list__title small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 400; color: var(--color-muted); }
+.column-list__item a:hover .column-list__title { text-decoration: underline; text-underline-offset: 4px; }
+
+/* COLUMN 글 */
+.column-post { max-width: 600px; margin-inline: auto; padding-bottom: clamp(80px, 10vw, 140px); }
+.column-post__head { margin: clamp(32px, 6vw, 80px) 0 clamp(48px, 6vw, 72px); text-align: center; }
+.column-post__meta { display: flex; justify-content: center; gap: 14px; margin: 0 0 22px; font-size: 10px; letter-spacing: .2em; color: var(--color-muted); }
+.column-post__meta a { color: inherit; }
+.column-post__title { margin: 0 0 10px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; line-height: 1.4; letter-spacing: -0.01em; word-break: keep-all; }
+.column-post__subtitle { margin: 0; font-size: 13px; color: var(--color-muted); }
+.column-post__body { font-size: 14px; line-height: 1.95; color: var(--color-text); word-break: keep-all; }
+.column-post__body p, .column-post__body ul, .column-post__body ol { margin: 0 0 1.4em; }
+.column-post__body h2 { margin: 2.6em 0 1em; font-size: 15px; font-weight: 800; }
+.column-post__body blockquote { margin: 1.6em 0; padding: 4px 0 4px 18px; border-left: 2px solid var(--color-text); font-size: 13.5px; color: var(--color-muted); }
+.column-post__body ul, .column-post__body ol { padding-left: 1.2em; }
+.column-post__body li { margin-bottom: .5em; }
+.column-post__foot { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(20,20,20,.12); text-align: center; }
+.column-post__sign { margin: 0 0 24px; font-size: 12px; letter-spacing: .04em; color: var(--color-muted); }
+.column-post__nav { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; font-size: 12.5px; }
+.column-post__nav a { color: inherit; }
+@media (max-width: 600px) {
+  .column-list__item a { grid-template-columns: 32px minmax(0, 1fr); }
+  .column-list__date { grid-column: 2; }
+  .column-post__body { font-size: 13.5px; }
+}
+/* HOW WE WORK: 다른 섹션처럼 제목 바로 아래 실선 없음 */
+.about-method__list li { border-top: 0; padding-top: 0; }
+@media (max-width: 760px) {
+  .about-method__list li:nth-child(n+3) { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); padding-top: 20px; }
+}
