@@ -2244,3 +2244,14 @@ body.page-column::after { opacity: 0.06; }
 .about-services + .about-story .about-fold > .about-fold__head { padding-top: 30px; }
 .about-services + .about-story .about-fold__icon { margin-top: -12px; }
 .page-about .about-story + .about-process { padding-top: clamp(140px, 16vw, 220px) !important; }
+
+/* 새 순서: WHO WE ARE → WHAT WE DO → METHOD → BRAND STORY (하나의 접기 목록) */
+.page-about .about-who ~ .about-services,
+.page-about .about-who ~ .about-method,
+.page-about .about-who ~ .about-story { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; }
+.page-about .about-services .about-fold { border-bottom: 0; }
+.page-about .about-story .about-fold { border-top: 1px solid var(--arc-line, rgba(20,20,20,.12)); border-bottom: 1px solid var(--arc-line, rgba(20,20,20,.12)); }
+.page-about .about-story .about-fold > .about-fold__head { padding-top: 30px; }
+.page-about .about-story .about-fold__icon { margin-top: -12px; }
+.page-about .about-story + .about-process { padding-top: clamp(140px, 16vw, 220px) !important; }
+@media (max-width: 600px) { .page-about .about-story .about-fold__icon { margin-top: -12px; } }
