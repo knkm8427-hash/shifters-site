@@ -59,8 +59,29 @@ def md_to_html(md: str) -> str:
 
     def inline(t: str) -> str:
         t = esc(t)
+        # 붙어 있어야 자연스러운 말은 줄 끝에서 갈라지지 않게 합니다.
+        t = re.sub(r"(조금) (더)|(하고) (싶)|(수) (있|없)|(좋은) (브랜드)",
+                   lambda m: "\u00a0".join(g for g in m.groups() if g), t)
         t = re.sub(r"\+\+(.+?)\+\+", r"<u>\1</u>", t)
         return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+
+    def phrases(lines: list) -> str:
+        """원고의 줄바꿈은 넓은 화면용입니다. 휴대폰에서는 문장부호로 끝난 줄에서만 줄을 바꾸고,
+        문장 중간에서 끊은 줄(br-wide)은 이어 붙입니다. 모양은 theme.css 의 .col-line 이 정합니다."""
+        html_out, cur = [], []
+        for n, l in enumerate(lines):
+            cur.append(inline(l))
+            plain = l.replace("+", "").replace("*", "").rstrip("\"'’”)」』 ")
+            if n + 1 == len(lines) or plain.endswith((".", "?", "!", "…", ",", ":")):
+                end = "" if plain.endswith(",") else " col-line--end"
+                html_out.append(f'<span class="col-line{end}">' + '<br class="br-wide"> '.join(cur) + "</span>")
+                cur = []
+        return '<br class="br-line">'.join(html_out)
+
+    def arrow(t: str) -> str:
+        """'마음 → 하는 일' 목록은 휴대폰에서 화살표부터 다음 줄로 내립니다."""
+        a, sep, b = t.partition(" → ")
+        return f'{a} <span class="col-arrow">→ {b}</span>' if sep else t
 
     out, block = [], []
     for para in re.split(r"\n\s*\n", md.strip()):
@@ -73,13 +94,13 @@ def md_to_html(md: str) -> str:
         elif lines[0].startswith("## "):
             out.append(f"<h2>{inline(lines[0][3:])}</h2>")
         elif all(l.startswith(">") for l in lines):
-            out.append("<blockquote>" + "<br>".join(inline(l.lstrip("> ")) for l in lines) + "</blockquote>")
+            out.append("<blockquote>" + '<br class="br-line">'.join(f'<span class="col-line">{inline(l.lstrip("> "))}</span>' for l in lines) + "</blockquote>")
         elif all(l.startswith("- ") for l in lines):
-            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+            out.append("<ul>" + "".join(f"<li>{arrow(inline(l[2:]))}</li>" for l in lines) + "</ul>")
         elif all(re.match(r"\d+\. ", l) for l in lines):
             out.append("<ol>" + "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in lines) + "</ol>")
         else:
-            out.append("<p>" + "<br>".join(inline(l) for l in lines) + "</p>")
+            out.append("<p>" + phrases(lines) + "</p>")
     return "\n".join("                " + b for b in out)
 
 

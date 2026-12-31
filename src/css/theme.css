@@ -2278,3 +2278,18 @@ body.page-column::after { opacity: 0.06; }
 .column-post__head .column-post__title + .column-post__subtitle { margin-top: 18px; }
 .column-post__title { display: inline-block; max-width: 100%; padding: 6px 12px 7px; line-height: 1.45; }
 .column-post__title { padding: 2px 8px 3px; line-height: 1.4; }
+
+/* 칼럼 모바일 줄바꿈: 문장 단위로 줄을 나누고, 마지막 줄에 한 단어만 남지 않게 길이를 고르게 맞춤 */
+@media (max-width: 640px) {
+  .column-post__body { font-size: 15px; line-height: 1.8; }
+  .column-post__body .br-wide, .column-post__body .br-line { display: none; }
+  .column-post__body .col-line { display: block; text-wrap: balance; }
+  .column-post__body .col-line--end:not(:last-child) { margin-bottom: .55em; }
+  .column-post__body .col-arrow { display: block; text-wrap: balance; }
+  .column-post__body li { margin-bottom: 1em; text-wrap: balance; }
+  .column-post__body blockquote { padding-left: 14px; font-size: 14px; }
+  .column-post__body blockquote .col-line:not(:last-child) { margin-bottom: .4em; }
+  .column-post__body h2 { font-size: 16.5px; line-height: 1.5; text-wrap: balance; }
+  .column-post__body p, .column-post__body ul, .column-post__body ol, .column-post__body blockquote { margin-bottom: 2.8em; }
+  .column-post__title, .column-post__subtitle, .column-list__title, .column-list__title small { text-wrap: balance; }
+}
