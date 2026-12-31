@@ -71,6 +71,8 @@
   });
   lines.forEach((el) => { el.textContent = ""; });
   fix();
+  // 글꼴이 늦게 도착하면 폭을 한 번 더 맞춥니다.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
   window.addEventListener("resize", fix);
   put(lines[0], "");
   loop();
