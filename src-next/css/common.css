@@ -18,6 +18,23 @@
     font-display: swap;
 }
 
+/* 글꼴이 늦게 도착해도 글자 폭이 달라지지 않도록, 임시 글꼴(Arial)을 Telegraf 폭에 맞춥니다. */
+@font-face {
+    font-family: "Telegraf Fallback";
+    src: local("Arial");
+    font-weight: 400;
+    size-adjust: 95.5%;
+    unicode-range: U+0020-007E;
+}
+
+@font-face {
+    font-family: "Telegraf Fallback";
+    src: local("Arial Bold"), local("Arial-BoldMT");
+    font-weight: 800;
+    size-adjust: 102.5%;
+    unicode-range: U+0020-007E;
+}
+
 /* ========================================
    Design tokens
 ======================================== */
@@ -25,6 +42,7 @@
 :root {
     --font-body:
         "Telegraf",
+        "Telegraf Fallback",
         "Apple SD Gothic Neo",
         "Noto Sans KR",
         Arial,
@@ -393,8 +411,15 @@ svg {
         font-size: 14px;
     }
 
-    .menu-toggle:not([hidden]) {
-        display: inline-flex;
+    /* 스크립트가 도착하기 전에도 처음부터 '메뉴 닫힘' 모양으로 그립니다.
+       (펼친 메뉴가 먼저 보였다가 화면이 위로 올라붙는 현상 방지) */
+    .menu-toggle,
+    .menu-toggle[hidden] {
+        display: inline-flex !important;
+    }
+
+    .menu-toggle[aria-expanded="false"] ~ .site-nav {
+        display: none;
     }
 
     .site-nav {
@@ -482,6 +507,7 @@ body[data-theme="light"] {
     /* 영문은 Telegraf, 지원하지 않는 한글은 다음 글꼴로 표시 */
     font-family:
         "Telegraf",
+        "Telegraf Fallback",
         "Apple SD Gothic Neo",
         "Noto Sans KR",
         "Malgun Gothic",
