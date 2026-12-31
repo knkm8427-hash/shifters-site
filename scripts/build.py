@@ -60,7 +60,7 @@ def md_to_html(md: str) -> str:
     def inline(t: str) -> str:
         t = esc(t)
         # 붙어 있어야 자연스러운 말은 줄 끝에서 갈라지지 않게 합니다.
-        t = re.sub(r"(조금) (더)|(하고) (싶)|(수) (있|없)|(좋은) (브랜드)",
+        t = re.sub(r"(조금) (더)|(하고) (싶)|(수) (있|없)|(좋은) (브랜드)|(그러고) (나서)|(을|할) (때)|(는) (일|것|데|힘)(?=[^가-힣]|[이을은는에의과도])",
                    lambda m: "\u00a0".join(g for g in m.groups() if g), t)
         t = re.sub(r"\+\+(.+?)\+\+", r"<u>\1</u>", t)
         return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
