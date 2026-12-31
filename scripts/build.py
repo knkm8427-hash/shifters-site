@@ -120,6 +120,7 @@ def render_columns(src: Path, out: Path, preview: bool) -> list:
         import re as _re
         stamp = dt.datetime.now().strftime("%Y%m%d%H%M")
         page = _re.sub(r'((?:href|src)="\.\./(?:css|js)/[^"?]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={stamp}"', page)
+        page = first_paint(page, "../")
         url = f"{BASE}/column/{c['slug']}"
         if preview:
             page = page.replace("</title>", '</title>\n    <meta name="robots" content="noindex,nofollow">', 1)
@@ -189,6 +190,16 @@ def home_thumb(item: dict, no: int) -> str:
 </a>"""
 
 
+def first_paint(text: str, root: str) -> str:
+    """첫 화면이 어긋나 보이지 않도록 글꼴을 미리 받고, 스크립트가 꺼진 브라우저에서는 메뉴를 펼칩니다."""
+    tags = "".join(
+        f'<link rel="preload" href="{root}fonts/{name}" as="font" type="font/otf" crossorigin>\n  '
+        for name in ("PPTelegraf-Regular.otf", "PPTelegraf-Ultrabold.otf")
+    )
+    tags += "<noscript><style>.site-nav { display: flex !important; }</style></noscript>\n  "
+    return text.replace('<link rel="stylesheet"', tags + '<link rel="stylesheet"', 1)
+
+
 def seo_head(page: str, text: str) -> str:
     """페이지의 <title>, description 을 읽어 검색·공유용 태그를 만듭니다."""
     import re
@@ -253,6 +264,7 @@ def render_pages(src: Path, out: Path, works: list, preview: bool) -> None:
         import re as _re
         stamp = dt.datetime.now().strftime("%Y%m%d%H%M")
         text = _re.sub(r'((?:href|src)="\./(?:css|js)/[^"?]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={stamp}"', text)
+        text = first_paint(text, "./")
         if preview:
             # 디자인 확인용: 검색엔진 수집 안 함, 하위 경로에서도 열리도록 상대 링크
             text = text.replace("</title>", '</title>\n    <meta name="robots" content="noindex,nofollow">', 1)
