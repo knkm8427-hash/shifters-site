@@ -9,9 +9,9 @@ S=3; W,H=1600*S,1200*S
 PAPER=(246,244,238); SEL=(163,189,214); INK=(16,34,48); BLUE=(28,108,222)
 F=ImageFont.truetype('/tmp/fnt/WaitingfortheSunrise.ttf',76*S)
 # (문장, 가운데 x, 기준 y, 기울기)
-LINES=[("I love going deep",735,372,1.7),("with one brand for a long time.",800,462,-1.5),
-       ("So in 2027, we will work",770,552,.5),("with only seven clients.",850,642,-1.9),
-       ("Fewer brands,",745,732,.9),("more heart.",800,822,2.6)]
+LINES=[("We do our best work",730,373,1.7),("when we go deep. So in 2027,",800,463,-1.5),
+       ("we will work with only",760,553,.5),("seven clients.",850,643,-1.9),
+       ("Fewer brands, more care,",790,733,.9),("for a long time.",830,823,2.3)]
 sel=Image.new('L',(W,H),0); ink=Image.new('L',(W,H),0); ds=ImageDraw.Draw(sel)
 ends=[]
 for text,cx,cy,a in LINES:
