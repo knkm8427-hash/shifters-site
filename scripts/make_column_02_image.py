@@ -25,20 +25,16 @@ rgb=cv2.cvtColor(b,cv2.COLOR_GRAY2RGB)
 rgb=cv2.addWeighted(rgb,1,np.full_like(rgb,(232,230,236)),0,0)
 img=Image.fromarray(rgb)
 d=ImageDraw.Draw(img)
-f=ImageFont.truetype('/tmp/fnt/RobotoMono.ttf',30); f.set_variation_by_axes([400])
-def spread(words,y,x0=56,x1=W-56):
-    ws=[d.textlength(w,font=f) for w in words]
-    gap=(x1-x0-sum(ws))/(len(words)-1); x=x0
-    for w,wd in zip(words,ws):
-        d.text((x,y),w,font=f,fill=NAVY); x+=wd+gap
-spread(["TO","STAY","TOGETHER"],590)
-spread(["FOR","A","LONG","TIME"],636)
-d.text((56,760),"2027",font=f,fill=NAVY)
-d.text((W/2,760),"SHIFTERS",font=f,fill=NAVY)
+f=ImageFont.truetype('/tmp/fnt/RobotoMono.ttf',58); f.set_variation_by_axes([400])
+text,track="HAPPY NEW YEAR",10
+tw=sum(d.textlength(ch,font=f)+track for ch in text)-track
+x=(W-tw)/2
+for ch in text:
+    d.text((x,H/2-14),ch,font=f,fill=NAVY,anchor="lm"); x+=d.textlength(ch,font=f)+track
 # 손그림 물결
 surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(surf)
 c.set_source_rgba(NAVY[0]/255,NAVY[1]/255,NAVY[2]/255,1); c.set_line_width(3.2); c.set_line_cap(cairo.LINE_CAP_ROUND)
-x0,y0=W-230,778
+x0,y0=W/2-87,H/2+66
 c.move_to(x0,y0+12)
 c.curve_to(x0+30,y0-14,x0+44,y0-6,x0+50,y0+10); c.curve_to(x0+56,y0+22,x0+64,y0-14,x0+84,y0-6)
 c.curve_to(x0+96,y0,x0+98,y0+14,x0+110,y0+4); c.curve_to(x0+130,y0-10,x0+150,y0-6,x0+174,y0-6)
