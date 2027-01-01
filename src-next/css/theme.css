@@ -2285,6 +2285,7 @@ body.page-column::after { opacity: 0.06; }
   .column-post__body .br-wide, .column-post__body .br-line { display: none; }
   .column-post__body .col-line { display: block; text-wrap: balance; }
   .column-post__body .col-line--end:not(:last-child) { margin-bottom: .55em; }
+  .column-post__body .col-row { display: block; text-wrap: balance; }
   .column-post__body .col-arrow { display: block; text-wrap: balance; }
   .column-post__body li { margin-bottom: 1em; text-wrap: balance; }
   .column-post__body blockquote { padding-left: 14px; font-size: 14px; }

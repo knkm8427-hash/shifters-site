@@ -1,6 +1,6 @@
 ---
 slug: discover-interpret-express
-no: 03
+no: 04
 title: 발견하고, 해석하고, 표현한다
 subtitle: 쉬프터즈의 브랜드 연구법
 date: 2026-12-30

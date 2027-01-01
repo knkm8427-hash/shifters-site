@@ -70,14 +70,21 @@ def md_to_html(md: str) -> str:
     def phrases(lines: list) -> str:
         """원고의 줄바꿈은 넓은 화면용입니다. 휴대폰에서는 문장부호로 끝난 줄에서만 줄을 바꾸고,
         문장 중간에서 끊은 줄(br-wide)은 이어 붙입니다. 모양은 theme.css 의 .col-line 이 정합니다."""
-        html_out, cur = [], []
+        html_out, cur, raw = [], [], []
         for n, l in enumerate(lines):
             cur.append(inline(l))
+            raw.append(l.replace("+", "").replace("*", ""))
             plain = l.replace("+", "").replace("*", "").rstrip("\"'’”)」』 ")
             if n + 1 == len(lines) or plain.endswith((".", "?", "!", "…", ",", ":")):
                 end = "" if plain.endswith(",") else " col-line--end"
-                html_out.append(f'<span class="col-line{end}">' + '<br class="br-wide"> '.join(cur) + "</span>")
-                cur = []
+                # 줄이 모두 짧아 휴대폰에도 들어가면 원고의 줄바꿈을 그대로 둡니다.
+                if len(cur) > 1 and max(map(len, raw)) <= 26:
+                    joined = '<br class="br-line">'.join(f'<span class="col-row">{c}</span>' for c in cur)
+                else:
+                    br = '<br class="br-wide"> '
+                    joined = br.join(cur).replace(f"</u>{br}<u>", br)
+                html_out.append(f'<span class="col-line{end}">{joined}</span>')
+                cur, raw = [], []
         return '<br class="br-line">'.join(html_out)
 
     def arrow(t: str) -> str:

@@ -1,6 +1,6 @@
 ---
 slug: two-stories
-no: 02
+no: 03
 title: 하고 싶은 말, 듣고 싶은 말
 subtitle: 브랜드와 소비자 사이를 잇는 기획
 date: 2026-12-30
